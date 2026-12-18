@@ -29,15 +29,16 @@ public:
 class Solution {
 public:
     int numFriendRequests(vector<int> &ages) {
-        const int limit = 120;
+        int limit = 120;
         vector<int> cnt(limit + 1);
         const int n = ages.size();
         for (int i = 0; i < n; ++i) cnt[ages[i]]++;
-        int nums = 0, left = 15, right = 14, res = 0;
+        int nums = 0;
+        int left = 15, right = 14, res = 0;
         for (int i = 15; i <= limit; ++i) {
             if (cnt[i] <= 0) continue;
-            while (left <= (i >> 1) + 7) nums -= cnt[left++];
-            while (right + 1 <= i) nums += cnt[++right];
+            while (left <= limit and left <= (i >> 1) + 7) nums -= cnt[left++];
+            while (right < limit and right + 1 <= i) nums += cnt[++right];
             res += cnt[i] * (nums - 1);
         }
         return res;
